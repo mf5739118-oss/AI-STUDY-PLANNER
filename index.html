@@ -1,0 +1,293 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>StudyAI</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#1b2033;--mu:#6b7390;--br:#e3e7f1;--ac:#5b5ff5;--ac2:#eceeff;--ok:#16a34a;--bad:#dc2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11141f;--card:#1a1f30;--tx:#e8ebf7;--mu:#98a1c0;--br:#2a3048;--ac:#8b8ffb;--ac2:#262b48;--ok:#4ade80;--bad:#f87171}}
+:root[data-theme="dark"]{--bg:#11141f;--card:#1a1f30;--tx:#e8ebf7;--mu:#98a1c0;--br:#2a3048;--ac:#8b8ffb;--ac2:#262b48;--ok:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{display:flex;min-height:100vh}nav{display:flex;flex-direction:column;gap:4px;padding:16px 10px;width:200px;border-right:1px solid var(--br);background:var(--card);position:sticky;top:0;height:100vh}
+nav b{font-size:19px;padding:4px 10px 12px;color:var(--ac)}nav button{all:unset;cursor:pointer;padding:9px 12px;border-radius:10px;color:var(--mu)}nav button.on{background:var(--ac2);color:var(--ac);font-weight:600}
+nav button.logout-btn{margin-top:auto;color:var(--bad)}nav button.logout-btn:hover{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+main{flex:1;padding:22px;max-width:960px;margin:0 auto;width:100%;min-width:0}h1{margin:0 0 4px;font-size:24px}h3{margin:0 0 10px;font-size:16px}.mu{color:var(--mu);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--br);border-radius:14px;padding:16px;margin-bottom:14px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}.g .card{margin:0}.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.big{font-size:26px;font-weight:700}.sm{font-size:12px;color:var(--mu)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>.f{flex:1;min-width:0}.sp{justify-content:space-between}
+input,select,textarea,button.b{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--br);border-radius:10px;padding:8px 10px;min-width:0}textarea{width:100%;resize:vertical}
+button.b{cursor:pointer;background:var(--ac);color:#fff;border:0;font-weight:600}button.b.s{background:var(--ac2);color:var(--ac)}button.x{all:unset;cursor:pointer;color:var(--mu);padding:2px 8px}
+.bar{height:8px;border-radius:9px;background:var(--ac2);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}.li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--br)}.li:first-of-type{border-top:0}.li span.f{flex:1;min-width:0;overflow-wrap:anywhere}.done{text-decoration:line-through;color:var(--mu)}
+.wk{display:flex;gap:8px;align-items:flex-end;height:110px}.wk div{flex:1;text-align:center;font-size:11px;color:var(--mu);display:flex;flex-direction:column;justify-content:flex-end;height:100%}.wk i{display:block;background:var(--ac);border-radius:6px 6px 0 0;margin-bottom:4px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--ac2);color:var(--ac)}.tag.bad{color:var(--bad)}.tag.ok{color:var(--ok)}
+#modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}#modal.on{display:flex}#modal>div{background:var(--card);border-radius:16px;padding:20px;max-width:520px;width:100%;max-height:85vh;overflow:auto}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:99px;display:none;z-index:20;max-width:90vw}
+#chat{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}.m{padding:10px 14px;border-radius:14px;max-width:88%;overflow-wrap:anywhere;line-height:1.55}.m.user{align-self:flex-end;background:var(--ac);color:#fff}.m.assistant{background:var(--card);border:1px solid var(--br)}
+code{background:var(--ac2);padding:1px 5px;border-radius:5px;font-size:13px}
+/* 3D StudyAI visual theme */
+body{overflow-x:hidden;background:radial-gradient(circle at 82% 12%,rgba(91,95,245,.20),transparent 18rem),radial-gradient(circle at 12% 82%,rgba(87,196,255,.12),transparent 20rem),linear-gradient(135deg,var(--bg),color-mix(in srgb,var(--bg) 88%,var(--ac)));perspective:1200px}
+body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(.2px);pointer-events:none}
+body:before{width:210px;height:210px;right:-70px;top:72px;background:linear-gradient(145deg,#aeb1ff,#5b5ff5);opacity:.16;box-shadow:-18px 24px 45px #4d50c62b;transform:rotateX(55deg) rotateZ(-25deg)}
+body:after{width:180px;height:180px;left:-90px;bottom:-35px;background:linear-gradient(145deg,#83dcff,#8b8ffb);opacity:.13;box-shadow:20px -18px 40px #4d50c62b;transform:rotateY(55deg)}
+#app{position:relative}nav{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(18px);box-shadow:14px 0 40px #18204a12}nav b{display:flex;align-items:center;gap:8px}nav b:before{content:"";width:32px;height:32px;border-radius:11px;background:linear-gradient(145deg,#7d82ff,#464bd1);box-shadow:inset -5px -5px 12px #373bbb,inset 5px 5px 10px #b8bbff,0 8px 16px #5b5ff53d;transform:rotate(-8deg)}nav button{transition:.18s ease}nav button:hover{transform:translateX(4px);background:var(--ac2)}nav button.on{box-shadow:0 8px 18px #5b5ff51b}
+.card{position:relative;overflow:hidden;box-shadow:0 10px 28px rgba(31,38,73,.08),inset 0 1px rgba(255,255,255,.7);transform-style:preserve-3d;transition:transform .22s ease,box-shadow .22s ease}.card:hover{transform:translateY(-3px) rotateX(.6deg);box-shadow:0 16px 36px rgba(31,38,73,.12),inset 0 1px rgba(255,255,255,.75)}.big{letter-spacing:-1px}
+button.b{box-shadow:0 7px 14px #5b5ff52b, inset 0 1px 1px #ffffff55;transition:.16s ease}button.b:hover{transform:translateY(-2px);filter:brightness(1.04)}button.b:active{transform:translateY(1px)}
+.hero3d{min-height:150px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:18px 22px;border:1px solid var(--br);border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--card) 82%,var(--ac2)),var(--card));box-shadow:0 16px 34px #29305b18;overflow:hidden}.hero3d:after{content:"";position:absolute;width:180px;height:180px;right:-45px;bottom:-100px;border:1px solid #5b5ff52b;border-radius:50%;box-shadow:0 0 0 24px #5b5ff509,0 0 0 48px #5b5ff508}.hero-copy{position:relative;z-index:2}.hero-copy h1{font-size:28px}.mascot-stage{width:180px;height:125px;position:relative;perspective:500px;flex:none}.mascot{position:absolute;left:50%;bottom:8px;width:92px;height:92px;transform:translateX(-50%) rotateY(-12deg);border-radius:42% 42% 48% 48%;background:linear-gradient(145deg,#fff,#cfd2ff);box-shadow:inset -12px -12px 20px #898ee0,inset 10px 10px 16px #fff,0 18px 20px #4b50752a;animation:float 3.2s ease-in-out infinite}.mascot:before,.mascot:after{content:"";position:absolute;top:39px;width:9px;height:13px;border-radius:50%;background:#343866;box-shadow:inset 2px 2px 3px #fff}.mascot:before{left:25px}.mascot:after{right:25px}.mascot-mouth{position:absolute;left:39px;top:58px;width:16px;height:8px;border-bottom:3px solid #343866;border-radius:50%}.mascot-book{position:absolute;z-index:3;left:19px;bottom:-3px;width:64px;height:34px;border-radius:5px 5px 10px 10px;background:linear-gradient(90deg,#ffb75e 50%,#ff817e 50%);box-shadow:0 7px 12px #4b507530;transform:rotateX(18deg)}.spark{position:absolute;width:8px;height:8px;border-radius:50%;background:#6d71ff;box-shadow:0 0 12px #6d71ff}.s1{left:18px;top:25px}.s2{right:12px;top:45px;width:5px;height:5px}.s3{left:42px;top:3px;width:6px;height:6px}@keyframes float{0%,100%{transform:translateX(-50%) translateY(3px) rotateY(-12deg)}50%{transform:translateX(-50%) translateY(-8px) rotateY(12deg)}}
+
+/* Login & Sign Up Page Styles */
+#auth{min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px}
+#auth.on{display:flex}
+.auth-box{width:100%;max-width:420px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(18px);border:1px solid var(--br);border-radius:22px;padding:28px 24px;box-shadow:0 20px 50px rgba(31,38,73,.14),inset 0 1px rgba(255,255,255,.7);position:relative;overflow:hidden}
+.auth-brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;font-size:24px;font-weight:800;color:var(--ac)}
+.auth-brand:before{content:"";width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#7d82ff,#464bd1);box-shadow:inset -5px -5px 12px #373bbb,inset 5px 5px 10px #b8bbff,0 8px 16px #5b5ff53d;transform:rotate(-8deg)}
+.auth-sub{text-align:center;color:var(--mu);font-size:13px;margin:0 0 18px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:5px;border-radius:12px;border:1px solid var(--br);margin-bottom:18px}
+.auth-tabs button{all:unset;cursor:pointer;text-align:center;padding:9px 10px;border-radius:9px;font-weight:600;font-size:14px;color:var(--mu);transition:.18s ease}
+.auth-tabs button.on{background:var(--card);color:var(--ac);box-shadow:0 4px 12px rgba(31,38,73,.08)}
+.auth-form{display:flex;flex-direction:column;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12px;font-weight:600;color:var(--mu)}
+.field input{width:100%;padding:10px 12px}
+.pw-wrap{position:relative;display:flex;align-items:center}
+.pw-wrap input{padding-right:42px}
+.pw-eye{all:unset;cursor:pointer;position:absolute;right:10px;color:var(--mu);font-size:15px;padding:4px}
+.auth-err{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 30%,transparent);padding:9px 12px;border-radius:10px;font-size:13px;display:none}
+.auth-err.on{display:block}
+.auth-submit{width:100%;padding:11px;margin-top:4px;font-size:15px}
+.auth-foot{text-align:center;font-size:13px;color:var(--mu);margin-top:16px}
+.auth-foot a{color:var(--ac);font-weight:600;cursor:pointer;text-decoration:none}
+.auth-foot a:hover{text-decoration:underline}
+
+@media(max-width:800px){#app{flex-direction:column}nav{flex-direction:row;width:100%;height:auto;position:fixed;bottom:0;left:0;right:0;top:auto;border:0;border-top:1px solid var(--br);z-index:5;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around;overflow-x:auto}nav b{display:none}nav button{padding:6px 8px;font-size:11px;text-align:center}nav button span{display:block;font-size:18px}nav button:hover{transform:none}nav button.logout-btn{margin-top:0}main{padding:16px 14px 90px}.hero3d{min-height:125px;padding:14px}.hero-copy h1{font-size:22px}.mascot-stage{width:125px;transform:scale(.78);transform-origin:right center}}
+</style></head><body>
+<div id="auth"></div>
+<div id="app" style="display:none"><nav id="nav"></nav><main id="main"></main></div><div id="modal"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),TD=()=>new Date().toLocaleDateString('en-CA');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const USERS_K='studyai.users.v1',SESSION_K='studyai.session.v1';
+const hashPw=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h)+s.charCodeAt(i);return 'h_'+(h>>>0).toString(36)};
+const getUsers=()=>{try{return JSON.parse(localStorage.getItem(USERS_K))||[]}catch(e){return[]}};
+const saveUsers=u=>{try{localStorage.setItem(USERS_K,JSON.stringify(u))}catch(e){}};
+const getSession=()=>{try{return JSON.parse(localStorage.getItem(SESSION_K))||null}catch(e){return null}};
+const setSession=s=>{try{if(s)localStorage.setItem(SESSION_K,JSON.stringify(s));else localStorage.removeItem(SESSION_K)}catch(e){}};
+const userKey=email=>'studyai.v1.'+email.toLowerCase();
+
+let currentUser=getSession(),authTab='login',authErr='';
+const defaultState=(name='')=>({name,view:'dash',courses:[],tasks:[],assign:[],events:[],sessions:[],tt:{},chat:[],timer:null,set:{notify:true,remind:true,suggest:true,theme:'auto'}});
+let S=defaultState();
+
+function loadUserState(){
+  if(!currentUser){S=defaultState();return}
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(userKey(currentUser.email)))||{}}catch(e){}
+  S=Object.assign(defaultState(currentUser.name),saved);
+  if(!S.name&&currentUser.name)S.name=currentUser.name;
+}
+loadUserState();
+
+const save=()=>{if(!currentUser)return;try{localStorage.setItem(userKey(currentUser.email),JSON.stringify(S))}catch(e){}},uid=()=>Math.random().toString(36).slice(2,9);
+let openC=null,busy=false,fired={};
+const secs=()=>S.sessions.reduce((a,s)=>a+s.sec,0),fh=s=>(s/3600).toFixed(1)+'h';
+const prog=c=>c.topics.length?Math.round(100*c.topics.filter(t=>t.done).length/c.topics.length):0;
+const avg=()=>S.courses.length?Math.round(S.courses.reduce((a,c)=>a+prog(c),0)/S.courses.length):0;
+const points=()=>Math.floor(secs()/60)+S.tasks.filter(t=>t.done).length*10+S.assign.filter(a=>a.done).length*25+S.courses.reduce((a,c)=>a+c.topics.filter(t=>t.done).length*15,0);
+function streak(){const d=new Set(S.sessions.filter(s=>s.sec>=60).map(s=>s.date)),x=new Date();let n=0;if(!d.has(x.toLocaleDateString('en-CA')))x.setDate(x.getDate()-1);while(d.has(x.toLocaleDateString('en-CA'))){n++;x.setDate(x.getDate()-1)}return n}
+function week(){const o=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.toLocaleDateString('en-CA');o.push({l:d.toLocaleDateString('en',{weekday:'short'}),h:S.sessions.filter(s=>s.date===k).reduce((a,s)=>a+s.sec,0)/3600})}return o}
+const cn=id=>(S.courses.find(c=>c.id===id)||{name:'General study'}).name;
+const days=d=>Math.round((new Date(d+'T00:00')-new Date(TD()+'T00:00'))/864e5);
+const dueTag=a=>{if(a.done)return'<span class="tag ok">Submitted</span>';const n=days(a.due);return n<0?`<span class="tag bad">Overdue ${-n}d</span>`:n===0?'<span class="tag bad">Due today</span>':`<span class="tag">Due in ${n}d</span>`};
+function nextUp(){const p=S.assign.filter(a=>!a.done).sort((a,b)=>a.due.localeCompare(b.due))[0];if(p)return`Next up: submit “${p.title}” (${days(p.due)<0?'overdue':days(p.due)===0?'due today':'due in '+days(p.due)+' days'}).`;const c=S.courses.filter(c=>prog(c)<100).sort((a,b)=>prog(a)-prog(b))[0];return c?`Suggestion: spend time on ${c.name} — only ${prog(c)}% done.`:'Add a course, task or assignment to get started.'}
+const ACH=[['First session','Log a study session',()=>S.sessions.length,1],['1-hour club','Study 1 hour in total',()=>secs()/3600,1],['10-hour club','Study 10 hours in total',()=>secs()/3600,10],['3-day streak','Study 3 days in a row',streak,3],['7-day streak','Study 7 days in a row',streak,7],['Task master','Complete 10 tasks',()=>S.tasks.filter(t=>t.done).length,10],['On time','Submit 3 assignments',()=>S.assign.filter(a=>a.done).length,3],['Topic climber','Finish 10 topics',()=>S.courses.reduce((a,c)=>a+c.topics.filter(t=>t.done).length,0),10],['Course complete','Reach 100% in a course',()=>S.courses.filter(c=>c.topics.length&&prog(c)===100).length,1],['Scholar','Earn 500 points',points,500]];
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)}
+const fmt=()=>{const s=Math.floor((Date.now()-S.timer.start)/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const opts=()=>S.courses.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>').replace(/^\s*[-*]\s+/gm,'• ').replace(/\n/g,'<br>');
+
+function renderAuth(){
+  const isLogin=authTab==='login';
+  $('#auth').innerHTML=`<div class="auth-box">
+    <div class="auth-brand">StudyAI</div>
+    <p class="auth-sub">${isLogin?'Welcome back! Log in to your study dashboard.':'Create your free student account to get started.'}</p>
+    <div class="auth-tabs">
+      <button class="${isLogin?'on':''}" data-a="auth-tab" data-tab="login">Login</button>
+      <button class="${!isLogin?'on':''}" data-a="auth-tab" data-tab="signup">Sign Up</button>
+    </div>
+    <div class="auth-err ${authErr?'on':''}">${esc(authErr)}</div>
+    ${isLogin?`
+      <form data-f="login" class="auth-form">
+        <div class="field"><label>Email</label><input type="email" name="email" placeholder="student@example.com" required autocomplete="email"></div>
+        <div class="field"><label>Password</label><div class="pw-wrap"><input type="password" name="password" placeholder="Enter your password" required autocomplete="current-password"><button type="button" class="pw-eye" data-a="toggle-pw" title="Show/Hide">👁</button></div></div>
+        <button class="b auth-submit" type="submit">Log In</button>
+      </form>
+      <div class="auth-foot">New to StudyAI? <a data-a="auth-tab" data-tab="signup">Create an account</a></div>
+    `:`
+      <form data-f="signup" class="auth-form">
+        <div class="field"><label>Full Name</label><input type="text" name="name" placeholder="e.g. Satyam Mishra" required autocomplete="name"></div>
+        <div class="field"><label>Email</label><input type="email" name="email" placeholder="student@example.com" required autocomplete="email"></div>
+        <div class="field"><label>Password</label><div class="pw-wrap"><input type="password" name="password" placeholder="At least 6 characters" minlength="6" required autocomplete="new-password"><button type="button" class="pw-eye" data-a="toggle-pw" title="Show/Hide">👁</button></div></div>
+        <div class="field"><label>Confirm Password</label><div class="pw-wrap"><input type="password" name="confirm" placeholder="Re-enter password" minlength="6" required autocomplete="new-password"><button type="button" class="pw-eye" data-a="toggle-pw" title="Show/Hide">👁</button></div></div>
+        <button class="b auth-submit" type="submit">Create Account</button>
+      </form>
+      <div class="auth-foot">Already have an account? <a data-a="auth-tab" data-tab="login">Log in</a></div>
+    `}
+  </div>`;
+}
+
+const V={};
+V.dash=()=>{const w=week(),mx=Math.max(.1,...w.map(x=>x.h)),T=S.timer,ts=S.tasks.filter(t=>!t.done||t.date===TD());
+return`<section class="hero3d"><div class="hero-copy"><h1>${S.name?'Hi '+esc(S.name)+' 👋':'Ready to learn?'}</h1>${S.set.suggest?`<p class="mu">${esc(nextUp())}</p>`:''}</div><div class="mascot-stage" aria-label="StudyAI mascot"><span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><div class="mascot"><span class="mascot-mouth"></span><div class="mascot-book"></div></div></div></section>
+<div class="g">${[['Study hours',fh(secs())],['Courses',S.courses.length],['Progress',avg()+'%'],['Points',points()],['Streak',streak()+' d']].map(x=>`<div class="card"><div class="sm">${x[0]}</div><div class="big">${x[1]}</div></div>`).join('')}</div>
+<div class="g g2"><div class="card"><h3>Focus timer</h3>${T?`<div class="big" id="tt">${fmt()}</div><p class="mu">Studying ${esc(cn(T.cid))}</p><button class="b" data-a="stop">■ Stop &amp; save</button>`:`<div class="row"><select id="tc" class="f"><option value="">General study</option>${opts()}</select><button class="b" data-a="start">▶ Start</button></div><p class="sm">Time is logged to your hours, streak and points.</p>`}</div>
+<div class="card"><h3>Last 7 days</h3><div class="wk">${w.map(x=>`<div title="${x.h.toFixed(1)}h"><i style="height:${Math.max(3,x.h/mx*80)}%"></i>${x.l}</div>`).join('')}</div></div></div>
+<div class="card"><div class="row sp"><h3>Today's tasks</h3>${S.tasks.some(t=>t.done)?'<button class="x" data-a="clr">Clear done</button>':''}</div>
+${ts.map(t=>`<div class="li"><input type="checkbox" data-a="tt" data-id="${t.id}" ${t.done?'checked':''}><span class="f ${t.done?'done':''}">${esc(t.text)}</span><button class="x" data-a="dt" data-id="${t.id}">✕</button></div>`).join('')||'<p class="sm">No tasks yet.</p>'}
+<form data-f="task" class="row" style="margin-top:10px"><input class="f" name="t" placeholder="Add a task…" required><button class="b">Add</button></form></div>`};
+V.courses=()=>`<h1>Courses</h1><p class="mu">Progress is calculated from the topics you finish.</p><div class="g g2">${S.courses.map(c=>`<div class="card"><div class="row sp"><h3>${esc(c.name)}</h3><span class="tag">${prog(c)}%</span></div><div class="bar"><i style="width:${prog(c)}%"></i></div><p class="sm">${c.topics.filter(t=>t.done).length}/${c.topics.length} topics · ${fh(S.sessions.filter(s=>s.cid===c.id).reduce((a,s)=>a+s.sec,0))} studied</p><button class="b s" data-a="oc" data-id="${c.id}">Open course</button></div>`).join('')||'<div class="card sm">No courses yet — add one below or load demo data in Settings.</div>'}</div>
+<div class="card"><h3>Add course</h3><form data-f="course" class="row"><input class="f" name="n" placeholder="Course name" required><input class="f" name="d" placeholder="Short description"><button class="b">Add</button></form></div>`;
+V.assign=()=>`<h1>Assignments</h1><p class="mu">Submitting earns 25 points.</p><div class="card">${[...S.assign].sort((a,b)=>a.done-b.done||a.due.localeCompare(b.due)).map(a=>`<div class="li"><span class="f ${a.done?'done':''}">${esc(a.title)}<br><span class="sm">${esc(cn(a.cid))} · ${a.due}</span></span>${dueTag(a)}<button class="b s" data-a="sa" data-id="${a.id}">${a.done?'Undo':'Submit'}</button><button class="x" data-a="da" data-id="${a.id}">✕</button></div>`).join('')||'<p class="sm">Nothing here yet.</p>'}</div>
+<div class="card"><h3>New assignment</h3><form data-f="assign" class="row"><input class="f" name="t" placeholder="Title" required><select name="c"><option value="">General</option>${opts()}</select><input type="date" name="d" value="${TD()}" required><button class="b">Add</button></form></div>`;
+V.sched=()=>{const D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],ev=[...S.events].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+return`<h1>Schedule</h1><p class="mu">Reminders fire 10 minutes before an event while this tab is open.</p><div class="card"><h3>Events</h3>${ev.map(e=>`<div class="li" style="opacity:${days(e.date)<0?.5:1}"><span class="f">${esc(e.title)}<br><span class="sm">${e.date} ${e.time}</span></span><button class="x" data-a="de" data-id="${e.id}">✕</button></div>`).join('')||'<p class="sm">No events.</p>'}
+<form data-f="event" class="row" style="margin-top:10px"><input class="f" name="t" placeholder="Class or session" required><input type="date" name="d" value="${TD()}" required><input type="time" name="h" value="09:00" required><button class="b">Add</button></form></div>
+<div class="card"><h3>Weekly timetable</h3>${D.map(d=>`<div style="margin-bottom:12px"><b>${d}</b> ${(S.tt[d]||[]).sort((a,b)=>a.time.localeCompare(b.time)).map(e=>`<span class="tag">${e.time} ${esc(e.text)} <a data-a="dtt" data-d="${d}" data-id="${e.id}" style="cursor:pointer">✕</a></span> `).join('')}<form data-f="tt" data-d="${d}" class="row" style="margin-top:6px"><input type="time" name="h" value="09:00" required><input class="f" name="t" placeholder="Subject" required><button class="b s">+</button></form></div>`).join('')}</div>`};
+V.ai=()=>`<div class="row sp" style="margin-bottom:4px"><h1>AI Assistant</h1><span class="tag ok">● Trial AI Active</span></div>
+<p class="mu">Live StudyAI — aware of your courses, tasks and deadlines.</p>
+<div id="chat">${S.chat.map(m=>`<div class="m ${m.role}">${md(m.content)}</div>`).join('')||'<p class="sm">Ask a doubt, request a quiz, or get a study plan.</p>'}</div>
+<div class="row" style="margin-bottom:10px">${[['Explain: ','Explain'],['Quiz me on: ','Quiz me'],['Make me a study plan for this week based on my courses, assignments and schedule.','Study plan'],['Review my progress and tell me what to focus on.','Progress review']].map(c=>`<button class="b s" data-a="chip" data-q="${esc(c[0])}">${c[1]}</button>`).join('')}<button class="x" data-a="cc">Clear</button></div>
+<form data-f="ai" class="row"><textarea id="q" rows="2" class="f" placeholder="Ask StudyAI…" required></textarea><button class="b" ${busy?'disabled':''}>${busy?'Thinking…':'Send'}</button></form>`;
+V.ach=()=>`<h1>Achievements</h1><p class="mu">${points()} points earned</p><div class="g g2">${ACH.map(a=>{const v=Math.min(a[3],a[2]()),ok=v>=a[3];return`<div class="card"><div class="row sp"><b>${ok?'🏆 ':'🔒 '}${a[0]}</b>${ok?'<span class="tag ok">Done</span>':''}</div><p class="sm">${a[1]}</p><div class="bar"><i style="width:${v/a[3]*100}%"></i></div></div>`}).join('')}</div>`;
+V.set=()=>{const t=(k,l)=>`<div class="li"><span class="f">${l}</span><input type="checkbox" data-a="set" data-k="${k}" ${S.set[k]?'checked':''}></div>`;
+return`<h1>Settings</h1>
+<div class="card"><h3>Account</h3><p class="sm">Signed in as <b>${esc(currentUser.email)}</b></p><div class="row"><button class="b s" data-a="logout" style="color:var(--bad)">Logout</button></div></div>
+<div class="card"><form data-f="name" class="row"><input class="f" name="n" value="${esc(S.name)}" placeholder="Your name"><button class="b s">Save</button></form>
+<div class="li"><span class="f">Theme</span><select data-a="theme">${['auto','light','dark'].map(x=>`<option ${S.set.theme===x?'selected':''}>${x}</option>`).join('')}</select></div>${t('notify','Study notifications (toasts / browser)')}${t('remind','Event reminders')}${t('suggest','Show study suggestions')}</div>
+<div class="card"><h3>Data</h3><p class="sm">Everything is stored in this browser on this device.</p><div class="row"><button class="b s" data-a="demo">Load demo data</button><button class="b s" data-a="exp">Export JSON</button><button class="b s" data-a="reset" style="color:var(--bad)">Reset all</button></div></div>`};
+
+const NAV=[['dash','🏠','Dashboard'],['courses','📚','Courses'],['assign','📝','Assignments'],['sched','📅','Schedule'],['ai','🤖','AI'],['ach','🏆','Awards'],['set','⚙️','Settings']];
+function render(){
+  document.documentElement.dataset.theme=S.set.theme==='auto'?'':S.set.theme;
+  if(!currentUser){
+    $('#app').style.display='none';
+    $('#auth').classList.add('on');
+    renderAuth();
+    return;
+  }
+  $('#auth').classList.remove('on');
+  $('#app').style.display='flex';
+  $('#nav').innerHTML='<b>StudyAI</b>'+NAV.map(n=>`<button class="${S.view===n[0]?'on':''}" data-a="nav" data-v="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`).join('')+`<button class="logout-btn" data-a="logout"><span>🚪</span>Logout</button>`;
+  $('#main').innerHTML=V[S.view]();
+  const m=$('#modal'),c=S.courses.find(c=>c.id===openC);m.classList.toggle('on',!!c);
+  m.innerHTML=c?`<div><div class="row sp"><h3>${esc(c.name)}</h3><button class="x" data-a="cm">✕</button></div><p class="mu">${esc(c.desc||'')}</p><div class="bar"><i style="width:${prog(c)}%"></i></div>${c.topics.map(t=>`<div class="li"><input type="checkbox" data-a="tp" data-id="${t.id}" ${t.done?'checked':''}><span class="f ${t.done?'done':''}">${esc(t.t)}</span><button class="x" data-a="dp" data-id="${t.id}">✕</button></div>`).join('')}
+  <form data-f="topic" class="row" style="margin:10px 0"><input class="f" name="t" placeholder="Add topic" required><button class="b s">Add</button></form>
+  <div class="row"><button class="b" data-a="sc">▶ Start studying</button><button class="b s" data-a="askc">Ask AI</button><button class="b s" data-a="delc" style="color:var(--bad)">Delete</button></div></div>`:'';
+}
+const ctx=()=>`Student: ${S.name||'unknown'}. Today: ${TD()}. Courses: ${S.courses.map(c=>`${c.name} (${prog(c)}% done; topics left: ${c.topics.filter(t=>!t.done).map(t=>t.t).join(', ')||'none'})`).join('; ')||'none'}. Pending assignments: ${S.assign.filter(a=>!a.done).map(a=>a.title+' due '+a.due).join('; ')||'none'}. Upcoming events: ${S.events.filter(e=>days(e.date)>=0).map(e=>e.title+' '+e.date+' '+e.time).join('; ')||'none'}. Hours studied: ${fh(secs())}, streak ${streak()} days.`;
+
+function localFallbackAI(q){
+  const ql=q.toLowerCase();
+  const pendingA=S.assign.filter(a=>!a.done).sort((a,b)=>a.due.localeCompare(b.due));
+  const pendingT=S.tasks.filter(t=>!t.done);
+  const lowC=[...S.courses].sort((a,b)=>prog(a)-prog(b));
+  if(/^(hi+|hello|hey|namaste)\b/.test(ql))
+    return`Hi ${S.name||'there'}! 👋 Main **StudyAI** hoon. Aap mujhse koi bhi topic explain karwa sakte hain, quiz le sakte hain, ya apna study plan banwa sakte hain!`;
+  if(ql.includes('plan')){
+    let out=`**Weekly Study Plan for ${S.name||'you'}**\n`;
+    if(pendingA.length) out+=`- **Priority Assignments:** ${pendingA.slice(0,3).map(a=>`${a.title} (due ${a.due})`).join(', ')}\n`;
+    if(lowC.length) out+=`- **Focus Courses:** ${lowC.slice(0,2).map(c=>`${c.name} (${prog(c)}% done)`).join(', ')}\n`;
+    if(pendingT.length) out+=`- **Today's Tasks:** Finish ${pendingT.length} pending task(s)\n`;
+    return out+`- **Daily Goal:** 2x 25-min Focus Timer sessions to keep your ${streak()}-day streak going!`;
+  }
+  if(ql.includes('progress')||ql.includes('review'))
+    return`**Progress Review**\n- **Total Studied:** ${fh(secs())} (${streak()} day streak)\n- **Average Progress:** ${avg()}% across ${S.courses.length} course(s)\n- **Points:** ${points()} pts\n- **Next Focus:** ${nextUp()}`;
+  return`Got it! **"${q}"** ke liye:\n- Pehle core concept aur definition samjho.\n- 1–2 real-world examples practice karo.\n- Dashboard ke **Focus Timer** se 25 min revision session start karo!`;
+}
+
+async function ask(q){
+  if(busy||!q.trim())return;
+  busy=true;
+  S.chat.push({role:'user',content:q.trim()},{role:'assistant',content:'Thinking…'});
+  S.chat=S.chat.slice(-24);
+  render();
+  const chatEl=$('#chat');
+  if(chatEl) chatEl.lastElementChild?.scrollIntoView({behavior:'smooth',block:'nearest'});
+
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),12000);
+  try{
+    let h=S.chat.slice(0,-1).slice(-10);
+    const res=await fetch('https://text.pollinations.ai/',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      signal:ctrl.signal,
+      body:JSON.stringify({
+        model:'openai',
+        messages:[
+          {role:'system',content:'You are StudyAI, a friendly, concise student tutor inside a dashboard. Use short bullet lists and clear examples. Student context: '+ctx()},
+          ...h.map(m=>({role:m.role,content:m.content}))
+        ]
+      })
+    });
+    const reply=res.ok?(await res.text()).trim():'';
+    S.chat[S.chat.length-1].content=reply||localFallbackAI(q);
+  }catch(e){
+    S.chat[S.chat.length-1].content=localFallbackAI(q);
+  }finally{
+    clearTimeout(timer);
+  }
+  busy=false;save();if(S.view==='ai')render();
+}
+
+function stop(){const T=S.timer,s=Math.floor((Date.now()-T.start)/1000);S.timer=null;if(s>=30){S.sessions.push({id:uid(),cid:T.cid,sec:s,date:TD()});toast(`Logged ${Math.round(s/60)||1} min on ${cn(T.cid)}`)}else toast('Too short to log (under 30s)')}
+
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.dataset.a==='set'||el.dataset.a==='theme')return;const a=el.dataset.a,id=el.dataset.id,c=S.courses.find(c=>c.id===openC);
+const F={
+  'auth-tab':()=>{authTab=el.dataset.tab;authErr='';render();return 1},
+  'toggle-pw':()=>{const inp=el.previousElementSibling;if(inp){inp.type=inp.type==='password'?'text':'password';el.textContent=inp.type==='password'?'👁':'🙈'}return 1},
+  logout:()=>{if(confirm('Log out of StudyAI?')){currentUser=null;setSession(null);openC=null;authTab='login';authErr='';loadUserState();toast('Logged out');render()}return 1},
+  nav:()=>{S.view=el.dataset.v;openC=null},tt:()=>{const t=S.tasks.find(t=>t.id===id);t.done=!t.done;t.date=TD();if(t.done&&S.set.notify)toast('Task done +10 pts')},dt:()=>S.tasks=S.tasks.filter(t=>t.id!==id),clr:()=>S.tasks=S.tasks.filter(t=>!t.done),
+  start:()=>{S.timer={cid:$('#tc').value,start:Date.now()}},stop,oc:()=>openC=id,cm:()=>openC=null,tp:()=>{const t=c.topics.find(t=>t.id===id);t.done=!t.done},dp:()=>c.topics=c.topics.filter(t=>t.id!==id),
+  sc:()=>{if(!S.timer)S.timer={cid:c.id,start:Date.now()};openC=null;S.view='dash'},askc:()=>{openC=null;S.view='ai';setTimeout(()=>{$('#q').value='Explain the key ideas of '+c.name+', starting with: '+(c.topics.find(t=>!t.done)||{t:'the basics'}).t;$('#q').focus()},0)},
+  delc:()=>{if(confirm('Delete this course?')){S.courses=S.courses.filter(x=>x.id!==c.id);S.assign.forEach(a=>{if(a.cid===c.id)a.cid=''});openC=null}},
+  sa:()=>{const a=S.assign.find(a=>a.id===id);a.done=!a.done;if(a.done)toast('Submitted +25 pts')},da:()=>S.assign=S.assign.filter(a=>a.id!==id),de:()=>S.events=S.events.filter(a=>a.id!==id),dtt:()=>S.tt[el.dataset.d]=S.tt[el.dataset.d].filter(x=>x.id!==id),
+  chip:()=>{const q=el.dataset.q;if(q.endsWith(': ')){$('#q').value=q;$('#q').focus();return 1}ask(q);return 1},cc:()=>S.chat=[],
+  demo:()=>{const T=(n,d,t)=>({id:uid(),name:n,desc:d,topics:t.map((x,i)=>({id:uid(),t:x,done:i<1}))});S.courses.push(T('Web Development','HTML, CSS, JavaScript and APIs',['HTML basics','CSS layout','JavaScript','Fetch & APIs']),T('Data Structures','Arrays to graphs',['Arrays','Linked lists','Trees','Graphs']));const c=S.courses.slice(-2);S.assign.push({id:uid(),title:'Build a portfolio page',cid:c[0].id,due:TD(),done:false});S.events.push({id:uid(),title:'DS lecture',date:TD(),time:'16:00'});S.tasks.push({id:uid(),text:'Revise CSS flexbox',done:false,date:TD()})},
+  exp:()=>{const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='studyai-data.json';a.click();toast('Exported studyai-data.json');return 1},
+  reset:()=>{if(confirm('Erase all StudyAI data?')){S={...S,courses:[],tasks:[],assign:[],events:[],sessions:[],tt:{},chat:[],timer:null,name:currentUser?currentUser.name:''}}}
+};
+if(F[a]&&F[a]()===1)return;save();render()});
+
+document.addEventListener('change',e=>{const el=e.target.closest('[data-a]');if(!el)return;if(el.dataset.a==='set'){S.set[el.dataset.k]=el.checked;if(el.dataset.k==='notify'&&el.checked&&window.Notification&&Notification.permission==='default')Notification.requestPermission()}else if(el.dataset.a==='theme')S.set.theme=el.value;else return;save();render()});
+
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.f,v=Object.fromEntries(new FormData(f)),c=S.courses.find(c=>c.id===openC);if(!k)return;
+if(k==='signup'){
+  const name=v.name.trim(),email=v.email.trim().toLowerCase(),pw=v.password,cf=v.confirm;
+  if(!name){authErr='Please enter your name.';render();return}
+  if(pw.length<6){authErr='Password must be at least 6 characters.';render();return}
+  if(pw!==cf){authErr='Passwords do not match.';render();return}
+  const users=getUsers();
+  if(users.some(u=>u.email===email)){authErr='An account with this email already exists. Please log in.';render();return}
+  const newUser={id:uid(),name,email,pw:hashPw(pw)};
+  users.push(newUser);saveUsers(users);
+  currentUser={id:newUser.id,name:newUser.name,email:newUser.email};
+  setSession(currentUser);authErr='';loadUserState();save();
+  toast('Account created! Welcome, '+name);render();return;
+}
+if(k==='login'){
+  const email=v.email.trim().toLowerCase(),pw=v.password;
+  const user=getUsers().find(u=>u.email===email);
+  if(!user||user.pw!==hashPw(pw)){authErr='Invalid email or password.';render();return}
+  currentUser={id:user.id,name:user.name,email:user.email};
+  setSession(currentUser);authErr='';loadUserState();
+  toast('Welcome back, '+user.name);render();return;
+}
+if(k==='ai'){const q=$('#q').value;ask(q);return}
+if(k==='task')S.tasks.push({id:uid(),text:v.t.trim(),done:false,date:TD()});
+if(k==='course')S.courses.push({id:uid(),name:v.n.trim(),desc:v.d.trim(),topics:[]});
+if(k==='topic')c.topics.push({id:uid(),t:v.t.trim(),done:false});
+if(k==='assign')S.assign.push({id:uid(),title:v.t.trim(),cid:v.c,due:v.d,done:false});
+if(k==='event')S.events.push({id:uid(),title:v.t.trim(),date:v.d,time:v.h});
+if(k==='tt'){const d=f.dataset.d;(S.tt[d]=S.tt[d]||[]).push({id:uid(),time:v.h,text:v.t.trim()})}
+if(k==='name'){S.name=v.n.trim();if(currentUser){currentUser.name=S.name;setSession(currentUser);const users=getUsers();const u=users.find(x=>x.email===currentUser.email);if(u){u.name=S.name;saveUsers(users)}}toast('Saved')}
+save();render()});
+
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&e.target.id==='q')ask(e.target.value)});
+setInterval(()=>{if(!currentUser)return;const t=$('#tt');if(t&&S.timer)t.textContent=fmt();
+if(S.set.remind){const now=Date.now();S.events.forEach(e=>{const m=(new Date(e.date+'T'+e.time)-now)/6e4;if(m>0&&m<=10&&!fired[e.id]){fired[e.id]=1;toast(`⏰ ${e.title} at ${e.time}`);if(S.set.notify&&window.Notification&&Notification.permission==='granted')new Notification('StudyAI',{body:`${e.title} at ${e.time}`})}})}},1000);
+render();
+</script></body></html>
